@@ -1,0 +1,47 @@
+-- Run against the database selected in backend/.env (no existing data is removed).
+CREATE TABLE IF NOT EXISTS quotations (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  quotation_number VARCHAR(100) NOT NULL UNIQUE,
+  quotation_date DATE NOT NULL,
+  valid_until DATE DEFAULT NULL,
+  customer_id INT DEFAULT NULL,
+  customer_name VARCHAR(200) DEFAULT '',
+  customer_mobile VARCHAR(20) DEFAULT '',
+  customer_email VARCHAR(150) DEFAULT '',
+  customer_address VARCHAR(255) DEFAULT '',
+  customer_gst_number VARCHAR(50) DEFAULT '',
+  customer_state VARCHAR(100) DEFAULT '',
+  salesman_id INT DEFAULT NULL,
+  subtotal DECIMAL(12,2) DEFAULT 0,
+  discount_amount DECIMAL(12,2) DEFAULT 0,
+  tax_amount DECIMAL(12,2) DEFAULT 0,
+  cgst_amount DECIMAL(12,2) DEFAULT 0,
+  sgst_amount DECIMAL(12,2) DEFAULT 0,
+  igst_amount DECIMAL(12,2) DEFAULT 0,
+  grand_total DECIMAL(12,2) DEFAULT 0,
+  status ENUM('Draft','Sent','Accepted','Rejected','Converted','Expired') DEFAULT 'Draft',
+  terms_conditions TEXT,
+  notes TEXT,
+  converted_sale_id INT DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_quotation_date (quotation_date),
+  FOREIGN KEY (customer_id) REFERENCES customers(id),
+  FOREIGN KEY (salesman_id) REFERENCES users(id),
+  FOREIGN KEY (converted_sale_id) REFERENCES sales(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS quotation_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  quotation_id INT NOT NULL,
+  product_id INT NOT NULL,
+  hsn_number VARCHAR(50) DEFAULT NULL,
+  quantity DECIMAL(12,2) NOT NULL,
+  unit_rate DECIMAL(12,2) NOT NULL,
+  discount_percent DECIMAL(5,2) DEFAULT 0,
+  tax_percent DECIMAL(5,2) DEFAULT 0,
+  amount DECIMAL(12,2) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (quotation_id) REFERENCES quotations(id) ON DELETE CASCADE,
+  FOREIGN KEY (product_id) REFERENCES products(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
