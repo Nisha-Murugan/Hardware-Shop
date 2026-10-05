@@ -3,10 +3,9 @@
   "version": "1.0.0",
   "main": "server.js",
   "scripts": {
-    "test": "node --test --test-concurrency=1 tests/quotation.test.js tests/product.test.js",
-    "migrate:quotations": "node utils/migrateQuotations.js",
-    "migrate:users": "node utils/migrateUsers.js",
-    "start": "nodemon server.js"
+    "test": "node --test --test-concurrency=1 tests/quotation.test.js tests/product.test.js tests/gstCalculator.test.js tests/purchaseReport.test.js tests/salesOrderReport.test.js tests/productReport.test.js",
+    "start": "nodemon server.js",
+    "serve": "node server.js"
   },
   "keywords": [],
   "author": "",
